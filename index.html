@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恋爱时，你的大脑是如何欺骗你的？——10个心理学效应，让你重新认识爱情 | Jim @ BSU心理学院</title>
+<meta name="description" content="从首因效应到依恋理论，10个心理学效应帮你理解恋爱中的非理性行为。Jim · BSU 心理学院出品。">
+<style>
+/* ========== CSS 变量 ========== */
+:root {
+  --primary: #1a1a2e;
+  --primary-light: #2d2d50;
+  --accent: #E8737A;
+  --accent-dark: #C85A61;
+  --accent-light: #FFB3B5;
+  --accent-bg: #FFF0F0;
+  --blue: #3B82F6;
+  --gold: #F59E0B;
+  --red: #EF4444;
+  --green: #10B981;
+  --purple: #8B5CF6;
+  --bg: #FAFBFC;
+  --card-bg: #FFFFFF;
+  --text: #1F2937;
+  --text-light: #6B7280;
+  --border: #E5E7EB;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --radius: 10px;
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ========== 基础 ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Georgia', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  font-size: 17px;
+}
+
+/* ========== 进度条 ========== */
+.progress-bar-wrap {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 200;
+  background: transparent;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  width: 0%; transition: width 0.1s;
+}
+
+/* ========== 导航栏 ========== */
+.navbar {
+  position: sticky; top: 3px; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.navbar-inner {
+  max-width: 860px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.navbar .logo {
+  font-weight: 700; font-size: 0.85rem; color: var(--accent);
+  white-space: nowrap;
+}
+.navbar nav { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.navbar nav a {
+  text-decoration: none; color: var(--text-light); font-size: 0.78rem;
+  transition: var(--transition); font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  white-space: nowrap;
+}
+.navbar nav a:hover { color: var(--accent); }
+
+/* ========== 容器 ========== */
+.container { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* ========== Hero ========== */
+.hero {
+  text-align: center; padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.hero-label {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 4px 20px; border-radius: 20px; font-size: 0.8rem;
+  letter-spacing: 2px; font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 2.2rem; line-height: 1.5; margin-bottom: 12px;
+  font-weight: 900;
+}
+.hero .subtitle {
+  font-size: 1.05rem; color: var(--text-light);
+  margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero .author {
+  font-size: 0.9rem; color: var(--text-light);
+  font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+}
+
+/* ========== 免责声明 ========== */
+.disclaimer {
+  background: #FFF5F7; border: 1px solid #FECDD3;
+  border-radius: var(--radius); padding: 20px 24px;
+  margin-bottom: 48px; font-size: 0.9rem; color: #9D174D; line-height: 1.7;
+}
+.disclaimer strong { color: #831843; }
+
+/* ========== 章节目录 ========== */
+.toc {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 48px;
+  box-shadow: var(--shadow);
+}
+.toc h3 { font-size: 1.1rem; margin-bottom: 16px; color: var(--primary); }
+.toc ol { columns: 2; column-gap: 32px; padding-left: 20px; }
+.toc ol li {
+  margin-bottom: 8px; font-size: 0.9rem; color: var(--text-light);
+  break-inside: avoid;
+}
+.toc ol li a { color: var(--text); text-decoration: none; transition: var(--transition); }
+.toc ol li a:hover { color: var(--accent); }
+
+/* ========== 章节 ========== */
+.section { margin-bottom: 64px; scroll-margin-top: 80px; }
+.section-title {
+  font-size: 1.6rem; font-weight: 700;
+  border-left: 4px solid var(--accent); padding-left: 16px;
+  margin-bottom: 8px; line-height: 1.3;
+}
+.section-subtitle {
+  color: var(--text-light); margin-bottom: 28px; font-size: 0.95rem;
+}
+
+/* ========== 效应卡片 ========== */
+.effect-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.effect-card:hover { box-shadow: var(--shadow-md); }
+.effect-card h3 {
+  font-size: 1.15rem; margin-bottom: 8px; color: var(--primary);
+  display: flex; align-items: center; gap: 8px;
+}
+.effect-card .effect-name {
+  display: inline-block; background: var(--accent-bg); color: var(--accent-dark);
+  padding: 2px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;
+  font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  margin-bottom: 12px;
+}
+.effect-card p { margin-bottom: 12px; color: var(--text-light); font-size: 0.95rem; }
+.effect-card p:last-child { margin-bottom: 0; }
+.effect-card .scene {
+  background: #FFFBF0; border-left: 3px solid var(--gold);
+  padding: 14px 18px; border-radius: 6px; margin: 16px 0;
+  font-size: 0.92rem; color: #92400E;
+}
+.effect-card .scene::before { content: "💭 恋爱场景："; font-weight: 700; color: #92400E; }
+.effect-card .evidence {
+  font-size: 0.85rem; color: var(--text-light); margin-top: 12px;
+  padding: 10px 16px; background: #F9FAFB; border-radius: 6px;
+  border-left: 3px solid #D1D5DB;
+  font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  line-height: 1.55;
+}
+
+/* ========== 建议卡片 ========== */
+.guide-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px;
+  box-shadow: var(--shadow); border-top: 4px solid var(--green);
+}
+.guide-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.guide-card p { color: var(--text-light); font-size: 0.93rem; margin-bottom: 8px; }
+.guide-card .tag {
+  display: inline-block; padding: 2px 12px; border-radius: 12px;
+  font-size: 0.72rem; font-weight: 600; margin-bottom: 8px;
+  font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+}
+.tag-tip { background: #D1FAE5; color: #065F46; }
+
+/* ========== 引用标注 ========== */
+.cite {
+  display: inline-block; font-size: 0.72rem; background: #F3F4F6;
+  color: var(--text-light); padding: 2px 10px; border-radius: 10px;
+  font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  margin-right: 4px; margin-bottom: 4px;
+}
+
+/* ========== 参考文献 ========== */
+.ref-item {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.88rem; line-height: 1.65;
+}
+.ref-item:last-child { border-bottom: none; }
+.ref-num { color: var(--accent); font-weight: 700; margin-right: 8px; }
+
+/* ========== 页脚 ========== */
+.footer {
+  text-align: center; padding: 40px 0; border-top: 1px solid var(--border);
+  margin-top: 48px; color: var(--text-light); font-size: 0.85rem; line-height: 2;
+}
+.footer strong { color: var(--accent); }
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ========== 返回顶部 ========== */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px; z-index: 150;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  font-size: 1.2rem; box-shadow: var(--shadow-md); opacity: 0;
+  transform: translateY(20px); transition: opacity 0.3s, transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.5rem; }
+  .section-title { font-size: 1.3rem; }
+  .navbar nav { gap: 8px; }
+  .navbar nav a { font-size: 0.7rem; }
+  .toc ol { columns: 1; }
+  .effect-card { padding: 20px; }
+  .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+
+/* ========== 打印样式 ========== */
+@media print {
+  .navbar, .progress-bar-wrap, .back-to-top { display: none; }
+  body { font-size: 12pt; line-height: 1.7; }
+  .container { max-width: 100%; padding: 0; }
+  .section { page-break-inside: avoid; }
+  .effect-card { box-shadow: none; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+
+<!-- 阅读进度条 -->
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+<!-- 导航 -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <span class="logo">❤️ 恋爱心理学</span>
+    <nav>
+      <a href="#toc">📋 目录</a>
+      <a href="#ch1">Ch.1</a>
+      <a href="#ch2">Ch.2</a>
+      <a href="#ch3">Ch.3</a>
+      <a href="#ch4">Ch.4</a>
+      <a href="#ch5">Ch.5</a>
+      <a href="#ch6">Ch.6</a>
+      <a href="#ch7">Ch.7</a>
+      <a href="#ch8">Ch.8</a>
+      <a href="#ch9">Ch.9</a>
+      <a href="#ch10">Ch.10</a>
+      <a href="#references">📚 文献</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-label">❤️ 10个心理学效应 × 亲密关系</div>
+  <h1>恋爱时，你的大脑是如何欺骗你的？<br>——10个心理学效应，让你重新认识爱情</h1>
+  <p class="subtitle">从首因效应到依恋理论，用心理科学解码恋爱中的非理性行为</p>
+  <p class="author">
+    ✍️ <strong>Jim</strong> · 来自 BSU 心理学院<br>
+    <span style="font-size:0.8rem;opacity:0.7;">本文内容基于社会心理学、认知心理学与依恋理论的学术研究，文末附完整参考文献</span>
+  </p>
+</header>
+
+<!-- 免责声明 -->
+<div class="disclaimer">
+  <strong>💡 写在前面：</strong>本文并非严谨的学术论文，而是一份面向大众的<strong>心理学知识科普</strong>。文中涉及的心理学效应均有实证研究支持，但在叙事上做了通俗化处理。如果你正在经历严重的亲密关系困扰，请寻求心理咨询师或心理健康专业人士的帮助。本文的目的是<strong>帮助你从科学角度理解自己在恋爱中的感受和行为</strong>——知道"为什么会这样"，本身就是一种力量。
+</div>
+
+<!-- ========== 目录 ========== -->
+<div class="toc" id="toc">
+  <h3>📋 目录</h3>
+  <ol>
+    <li><a href="#ch1">为什么一见钟情？——首因效应</a></li>
+    <li><a href="#ch2">为什么越付出越舍不得分手？——沉没成本</a></li>
+    <li><a href="#ch3">为什么恋爱初期觉得对方完美？——光环效应</a></li>
+    <li><a href="#ch4">为什么分手后总想复合？——损失厌恶</a></li>
+    <li><a href="#ch5">为什么总觉得前任最好？——玫瑰色回忆</a></li>
+    <li><a href="#ch6">为什么总喜欢得不到的人？——稀缺效应</a></li>
+    <li><a href="#ch7">为什么情侣越吵越觉得是对方的问题？——归因偏差</a></li>
+    <li><a href="#ch8">为什么越查手机越怀疑？——确认偏差</a></li>
+    <li><a href="#ch9">为什么异地恋更容易误会？——沟通与心理表征</a></li>
+    <li><a href="#ch10">如何建立更健康的亲密关系？——依恋理论与沟通研究</a></li>
+  </ol>
+</div>
+
+<!-- ================================================================ -->
+<!-- 第一章：首因效应 -->
+<!-- ================================================================ -->
+<section class="section" id="ch1">
+  <h2 class="section-title">第一章：为什么一见钟情？——首因效应（Primacy Effect）</h2>
+  <p class="section-subtitle">第一印象一旦形成，后续信息就很难撼动它——在恋爱中，这意味着最初的几分钟可能决定了你会不会爱上一个人。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">🧠 首因效应 Primacy Effect</span>
+    <h3>什么是首因效应？</h3>
+    <p>首因效应是社会心理学中最经典的认知偏差之一。1946年，心理学家 Solomon Asch 通过一系列实验证明：人们最早接收到的信息，会对后续的整体判断产生不成比例的巨大影响。当你第一次见到一个人时，你的大脑会在短短 <strong>100毫秒到7秒</strong> 内形成一个初步评价——而且这个评价一旦形成，后续的信息往往只会被用来"合理化"而非"修正"它 <span class="cite">Asch, 1946</span> <span class="cite">Willis &amp; Todorov, 2006</span>。</p>
+    <div class="scene">
+      你在图书馆自习，抬头的一瞬间看到一个穿着白衬衫的男生在书架间走过，阳光刚好打在他的侧脸上。你的心跳漏了一拍。之后即使朋友告诉你他只是个普通学生，甚至有些邋遢，你却已经带着"他很特别"的滤镜去看他了——这就是首因效应。
+    </div>
+    <p>在恋爱场景中，首因效应的威力尤为显著。约会的第一印象——对方的穿着、谈吐、甚至身上的气味——会强烈影响你对他/她整体吸引力的判断。研究表明，速配约会（speed dating）中，参与者往往在见面的前几秒就做出了"要不要继续了解"的决定，后续的几分钟对话只是用来确认这个决定 <span class="cite">Kurzban &amp; Weeden, 2005</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Asch, S. E. (1946). Forming impressions of personality. <em>Journal of Abnormal and Social Psychology</em>, 41(3), 258–290.——当被试听到"聪明、勤奋、冲动、挑剔、固执、嫉妒"这组形容词时，对目标人物的评价远差于听到"嫉妒、固执、挑剔、冲动、勤奋、聪明"时——两组词完全相同，只是顺序相反。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何在恋爱中应用这个知识</span>
+    <h3>让首因效应为你服务</h3>
+    <p>既然第一印象如此重要，那么在初次约会时花一点时间打理自己、选择一个让你感到舒适的场合，是完全值得的。但更重要的是——<strong>意识到首因效应的存在</strong>。当你对一个人"一见钟情"时，不妨问自己：我喜欢的是他/她真实的样子，还是我喜欢的是那个"第一印象"在我大脑里构建的幻影？给彼此多一点时间，让第二印象、第三印象有机会呈现出来。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第二章：沉没成本 -->
+<!-- ================================================================ -->
+<section class="section" id="ch2">
+  <h2 class="section-title">第二章：为什么越付出越舍不得分手？——沉没成本（Sunk Cost）</h2>
+  <p class="section-subtitle">你不是放不下这个人，你是放不下你在这段感情里投入的一切。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">💰 沉没成本 Sunk Cost</span>
+    <h3>什么是沉没成本？</h3>
+    <p>沉没成本是行为经济学中的核心概念：人们倾向于"因为已经投入了很多"而继续坚持一个不再有利的选择，即使从理性角度看，继续坚持只会带来更多损失。心理学家 Daniel Kahneman 和 Amos Tversky 的前景理论（Prospect Theory）解释了这一现象：人类天生厌恶损失，已经付出的时间、金钱和情感让我们难以"割肉离场" <span class="cite">Kahneman &amp; Tversky, 1979</span>。</p>
+    <div class="scene">
+      你和男/女朋友在一起两年了。其实最近半年你们几乎每周都在吵架，价值观越来越不合。但当朋友劝你考虑分手时，你的第一反应是："可是我已经付出了两年啊……如果我分手了，这两年不就白费了吗？"——这就是沉没成本谬误。
+    </div>
+    <p>在亲密关系中，沉没成本的表现形式多种多样：在一起的时间、为对方付出的金钱和精力、共同的朋友圈、已经习惯了的生活方式、甚至"见过家长"这一仪式性的进展。你越投入，越难以退出——这种心理机制被心理学家称为"承诺升级"（escalation of commitment）<span class="cite">Staw, 1976</span>。</p>
+    <p>有趣的是，沉没成本往往是双向的——两个人都觉得自己"投入太多"而不愿意放手，结果双方都被困在一段已经失去生命力的关系中。研究发现，那些报告"因为已经在一起太久而难以分手"的情侣，关系满意度显著低于那些因为"仍然爱着对方"而继续在一起的情侣 <span class="cite">Joel et al., 2020</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291.——前景理论揭示了人类决策中的损失厌恶倾向：失去一件东西的痛苦，大约是获得同样东西的快乐的两倍。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何打破沉没成本陷阱</span>
+    <h3>学会"零基思维"</h3>
+    <p>想一想：<strong>如果你今天才认识这个人，你还会选择和他/她在一起吗？</strong>如果答案是"不会"，那么所有过去投入的时间、金钱和情感，都只是在让你为一个已经做出的决定继续付出代价。真正的勇气不是坚持，而是承认"这笔投资已经亏损了"，然后止损。你失去的两年不会因为你再多待两年而"赚回来"——你只会失去四年。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第三章：光环效应 -->
+<!-- ================================================================ -->
+<section class="section" id="ch3">
+  <h2 class="section-title">第三章：为什么恋爱初期觉得对方完美？——光环效应（Halo Effect）</h2>
+  <p class="section-subtitle">当一个优点太耀眼时，你的大脑会自动把其他方面的评分也拉高——这就是"情人眼里出西施"的心理学原理。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">✨ 光环效应 Halo Effect</span>
+    <h3>什么是光环效应？</h3>
+    <p>光环效应由心理学家 Edward Thorndike 于 1920 年首次提出：当一个人在某个维度上给你留下了正面印象，你会不自觉地认为他/她在其他所有维度上也同样优秀。长得好看的人被默认为"更聪明、更善良、更有能力"，而事实上外貌和智商/品格之间没有因果关系 <span class="cite">Thorndike, 1920</span>。</p>
+    <div class="scene">
+      热恋期的时候，你觉得他/她简直是完美的：长得好看，性格温柔，有上进心，连打喷嚏的方式都很可爱。三个月后你突然发现——他/她其实会乱扔袜子、忘回消息、甚至对你的朋友不太礼貌。但他/她的"光环"在初期掩盖了这一切。
+    </div>
+    <p>在恋爱初期，光环效应几乎无处不在。对方的某个突出优点——可能是外貌、幽默感、学历背景、或者仅仅是"在一起很开心"的感觉——会像一个发光的灯泡一样，让你看不清其他不那么完美的地方。研究证实，当人们被呈现一张有吸引力的面孔照片时，他们的大脑会在不到一秒内自动激活与"积极评价"相关的脑区 <span class="cite">Olson &amp; Marshuetz, 2005</span>。</p>
+    <p>一个有趣的相关研究发现，人们倾向于认为外表有吸引力的人拥有更好的性格——即使他们完全没有关于这个人性格的任何信息。这就是为什么在约会软件上，我们可能仅仅因为一张照片就决定"右滑" <span class="cite">Dion et al., 1972</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Dion, K., Berscheid, E., &amp; Walster, E. (1972). What is beautiful is good. <em>Journal of Personality and Social Psychology</em>, 24(3), 285–290.——"美即是好"刻板印象：长相有吸引力的个体被评价为更可能拥有更好的生活、更幸福的婚姻和更成功的职业生涯。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何应用这个知识</span>
+    <h3>享受光环，但不被光环蒙蔽</h3>
+    <p>光环效应本身不是坏事——热恋期的"滤镜"是进化设计的奖励机制，它让你有动力去深入了解另一个人。关键在于：<strong>意识到这个滤镜的存在</strong>。在做出重大决定（比如同居、结婚）之前，有意识地问自己："我对这个人的整体评价，有多少是基于具体的观察，有多少是基于一两个突出的优点？"也给时间一点时间——光环会随着熟悉程度的增加自然消退，而真正的品质会在光环褪去后显露出来。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第四章：损失厌恶 -->
+<!-- ================================================================ -->
+<section class="section" id="ch4">
+  <h2 class="section-title">第四章：为什么分手后总想复合？——损失厌恶（Loss Aversion）</h2>
+  <p class="section-subtitle">分手的痛苦不是因为失去了爱，而是因为大脑把"失去"解读为一种需要立即挽回的损失。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">📉 损失厌恶 Loss Aversion</span>
+    <h3>什么是损失厌恶？</h3>
+    <p>损失厌恶是前景理论的核心主张之一：在人类主观体验中，损失的痛苦大约是同等收获带来的快乐的两倍。换句话说，失去 100 元的痛苦，需要赚到 200 元才能抵消。这一发现为 Daniel Kahneman 赢得了 2002 年的诺贝尔经济学奖 <span class="cite">Kahneman &amp; Tversky, 1979</span>。</p>
+    <div class="scene">
+      分手后的第三天，你躺在床上，大脑里像放电影一样循环播放你们在一起的画面。你拿起手机想发消息说"我们复合吧"——不是因为你还真的爱他/她，而是因为"失去"这个事实本身让你痛到无法承受。前几天你还在跟朋友说这段感情让你多累，但此刻你只想要回那个人。
+    </div>
+    <p>在亲密关系中，损失厌恶的效应被放大得尤为强烈。一项脑成像研究发现，当人们经历社交拒绝（social rejection）时，大脑中负责处理<strong>身体疼痛</strong>的脑区——背侧前扣带回皮层（dACC）——会被显著激活。也就是说，你的大脑处理"分手之痛"和处理"手被烫伤"用的是同一套神经回路 <span class="cite">Eisenberger et al., 2003</span>。</p>
+    <p>分手后的复合冲动，很大程度上不是出于爱，而是出于对"损失"的本能抗拒。这就是为什么很多情侣分分合合——不是因为问题解决了，而是因为双方都无法承受失去的痛苦。研究发现，on-again/off-again 的关系（即"分手又复合"循环）往往伴随着更低的关系满意度和更高的心理困扰 <span class="cite">Dailey et al., 2009</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Eisenberger, N. I., Lieberman, M. D., &amp; Williams, K. D. (2003). Does rejection hurt? An fMRI study of social exclusion. <em>Science</em>, 302(5643), 290–292.——社交排斥激活了与身体疼痛重叠的脑区，证明"心痛"不只是一种比喻。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何面对分手后的复合冲动</span>
+    <h3>区分"爱"和"损失厌恶"</h3>
+    <p>一个好用的方法：<strong>写一张清单</strong>，列出分手前三个月你们之间真正存在的问题（具体事件，不要写感受），再列出你希望复合的原因。如果复合原因大多是"我受不了一个人"、"我太痛了"、"我怕再也找不到更好的人"——那么你大概率是被损失厌恶操控了。给自己至少 30 天的冷静期，让大脑的情绪风暴平息下来再做决定。30 天后，如果你仍然基于理性的理由想要复合，那才值得认真考虑。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第五章：玫瑰色回忆 -->
+<!-- ================================================================ -->
+<section class="section" id="ch5">
+  <h2 class="section-title">第五章：为什么总觉得前任最好？——玫瑰色回忆（Rosy Retrospection）</h2>
+  <p class="section-subtitle">你怀念的不是那个人，而是被你的记忆美化过的一个版本。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">🌹 玫瑰色回忆 Rosy Retrospection</span>
+    <h3>什么是玫瑰色回忆？</h3>
+    <p>玫瑰色回忆（又称"怀旧偏差" nostalgia bias）是记忆心理学中一个重要的现象：人们在回顾过去时，倾向于高估正面体验、低估负面体验。换言之，记忆不是录像机——它是一台不断进行后期剪辑和滤镜处理的"美化软件" <span class="cite">Mitchell et al., 1997</span>。</p>
+    <div class="scene">
+      和新欢吵架后，你不自觉地回想起前任。你想起的是他/她在大雨天给你送奶茶、你们一起在操场看星星、他/她写给你的那些手写信。但你"忘记"了：那个送奶茶的人也曾经连续三天不回你消息，看星星的那晚你们因为一个异性好友吵到凌晨两点。你的记忆只保留了玫瑰色的片段，扔掉了灰色的部分。
+    </div>
+    <p>Mitchell 等人 (1997) 在一项经典实验中让参与者记录一次旅行体验——在他们实际经历的过程中，每天的评分其实不高（因为旅途中的各种不便）。但几周后当研究者让他们回忆这次旅行时，评分显著上升了。大脑自动过滤掉了"排队太长"和"旅馆太吵"，只保留了"风景很美"和"食物好吃"。</p>
+    <p>在恋爱语境中，玫瑰色回忆是分手后痛苦的重要来源。你越是"回忆"前任，越是觉得他/她完美无瑕——而这反过来又加剧了损失厌恶（第四章），形成了一个难以打破的循环。这就是为什么很多人在分手后很长一段时间内无法开始新的恋情：他们不是在等一个比前任更好的人，而是在等一个比<strong>被记忆美化过的前任幻影</strong>更好的人——这几乎不可能 <span class="cite">Talarico &amp; Rubin, 2003</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Mitchell, T. R., Thompson, L., Peterson, E., &amp; Cronk, R. (1997). Temporal adjustments in the evaluation of events: The "rosy view". <em>Journal of Experimental Social Psychology</em>, 33(4), 421–448.——人们对过去事件的回忆比实际经历更积极，且这种偏差随时间推移而增强。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何打破玫瑰色滤镜</span>
+    <h3>写一份"真实记录"</h3>
+    <p>如果你发现自己反复怀念前任，可以做一个练习：<strong>写一份分手的"真相记录"</strong>——详细列出你们之间实际发生过的问题、争吵的主题、让你感到受伤的事情、你们无法调和的差异。不要只写感受，要写具体事件。每次当你觉得"前任真好"的时候，把这份记录拿出来读一遍。这不是让自己活在怨恨中，而是用事实来校准被玫瑰色滤镜扭曲的记忆。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第六章：稀缺效应 -->
+<!-- ================================================================ -->
+<section class="section" id="ch6">
+  <h2 class="section-title">第六章：为什么总喜欢得不到的人？——稀缺效应（Scarcity Effect）</h2>
+  <p class="section-subtitle">越是得不到的，越想要——这不仅是人性，而且是经过大量实验验证的心理学规律。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">💎 稀缺效应 Scarcity Effect</span>
+    <h3>什么是稀缺效应？</h3>
+    <p>稀缺效应是社会心理学和消费心理学中一个极其稳定的发现：人们倾向于认为稀缺的东西更有价值。Robert Cialdini 在其影响心理学经典著作《影响力》中将"稀缺"列为六大说服原则之一——"机会越少，价值似乎越高" <span class="cite">Cialdini, 1984</span>。</p>
+    <div class="scene">
+      你喜欢上了一个人，但他/她对你不冷不热。奇怪的是，这反而让你更喜欢了。每次对方回复消息慢一点，你就多一分牵挂；每次对方稍微冷淡一点，你的心就越放不下。而另一边，那个一直对你好、消息秒回的人，你却没什么感觉——甚至觉得"太容易得到了，没意思"。
+    </div>
+    <p>心理学家通过"饼干罐实验"优雅地证明了稀缺效应的威力：参与者被要求品尝和评价饼干。当罐子里只有两块饼干时，参与者对饼干的评价显著高于罐子里有十块饼干的情况——尽管饼干是完全相同的。稀缺本身增加了<strong>感知价值</strong> <span class="cite">Worchel et al., 1975</span>。</p>
+    <p>在恋爱中，稀缺效应解释了为什么我们往往对"对自己不感兴趣的人"加倍感兴趣，而对那些主动示好的人反而提不起劲。如果你意识到对方可能在"玩欲擒故纵"（playing hard-to-get）——故意制造稀缺感——你会发现，这其实是一种被广泛研究的约会策略，虽然有效但可能损害长期关系的质量 <span class="cite">Dai et al., 2014</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Worchel, S., Lee, J., &amp; Adewole, A. (1975). Effects of supply and demand on ratings of object value. <em>Journal of Personality and Social Psychology</em>, 32(5), 906–914.——稀缺的饼干被评为更好吃，稀缺的信息被认为更有说服力。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何不被稀缺效应操控</span>
+    <h3>区分"真的喜欢"和"稀缺造成的错觉"</h3>
+    <p>下次当你发现自己对一个"得不到的人"朝思暮想时，试着问自己：如果这个人明天突然变得对我百依百顺、消息秒回、随叫随到——我还会这么喜欢他/她吗？如果答案突然变得不确定了，那么你喜欢的可能不是这个人，而是<strong>稀缺本身带来的刺激感</strong>。健康的亲密关系不是一场追逐游戏——它是两个完整的人在平等的基础上相互选择。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第七章：归因偏差 -->
+<!-- ================================================================ -->
+<section class="section" id="ch7">
+  <h2 class="section-title">第七章：为什么情侣越吵越觉得是对方的问题？——归因偏差（Attribution Bias）</h2>
+  <p class="section-subtitle">你做错了是因为"当时情况特殊"，他/她做错了是因为"人品有问题"——这种双重标准，你的大脑根本觉察不到。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">⚖️ 归因偏差 Attribution Bias</span>
+    <h3>什么是归因偏差？</h3>
+    <p>归因偏差是归因理论中最核心的发现之一：人们在解释自己的行为时，倾向于归因于外部环境（"我迟到了是因为堵车"）；但在解释他人的行为时，倾向于归因于内在特质（"他迟到了是因为他不守时"）。这种"对自己宽容、对他人严格"的偏差被称为<strong>基本归因错误</strong>（Fundamental Attribution Error）<span class="cite">Ross, 1977</span>。</p>
+    <div class="scene">
+      你和伴侣因为"谁洗碗"吵起来了。你觉得自己没洗碗是因为今天加班太累了，完全情有可原；但当你发现对方也没洗碗时，你的第一反应是"他/她就是懒，从来都不做家务"。同样的行为——你没洗是"有原因的"，他/她没洗是"有问题的"。
+    </div>
+    <p>在亲密关系中，归因偏差是冲突升级的主要机制之一。心理学研究发现，<strong>不幸福的伴侣</strong>往往采用"痛苦归因模式"（distress-maintaining attributions）：将伴侣的负面行为归因于他/她的内在特质（"他就是自私"），将伴侣的正面行为归因于外部原因（"他送我礼物只是因为心虚"）。而<strong>幸福的伴侣</strong>恰恰相反：将伴侣的负面行为归因于外部环境（"他今天没洗碗可能是因为太累了"），将正面行为归因于内在特质（"她给我做早餐是因为她真的在乎我"）<span class="cite">Bradbury &amp; Fincham, 1990</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Bradbury, T. N., &amp; Fincham, F. D. (1990). Attributions in marriage: Review and critique. <em>Psychological Bulletin</em>, 107(1), 3–33.——婚姻满意度与归因模式高度相关：痛苦的夫妻用内在归因解释伴侣的负面行为，用外部归因解释正面行为；幸福的夫妻则反其道而行。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何修复归因偏差</span>
+    <h3>练习"换位归因"</h3>
+    <p>当下次冲突发生时，做一个简单的思维练习：<strong>如果这件事是我做的，我会怎么解释？</strong>然后用同样的宽容来解释伴侣的行为。反过来：如果这件事是他/她做的，我会怎么评价？然后用同样严格的标准来审视自己。这个方法听起来简单，但实践中极其困难——因为它要求你对抗大脑的自动化处理。可以从小的日常摩擦开始练习，逐渐形成习惯。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第八章：确认偏差 -->
+<!-- ================================================================ -->
+<section class="section" id="ch8">
+  <h2 class="section-title">第八章：为什么越查手机越怀疑？——确认偏差（Confirmation Bias）</h2>
+  <p class="section-subtitle">当你开始怀疑一个人时，你的大脑会自动搜索一切可以证实你怀疑的"证据"——而忽略所有相反的证据。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">🔍 确认偏差 Confirmation Bias</span>
+    <h3>什么是确认偏差？</h3>
+    <p>确认偏差是人类最强大也最普遍的认知偏差之一：人们倾向于搜索、注意和记忆那些<strong>支持自己已有信念</strong>的信息，同时忽略或低估那些与之相矛盾的信息。这一概念最早由英国心理学家 Peter Wason 在 1960 年代通过经典的"2-4-6任务"实验系统证明 <span class="cite">Wason, 1968</span>。</p>
+    <div class="scene">
+      你隐约觉得伴侣最近有点不对劲——回消息比以前慢了，有时候还躲着你接电话。你决定翻他/她的手机。你看到一条和一个异性同事的聊天记录，虽然内容没有任何逾矩之处，但你觉得"用词是不是太亲密了？"你又翻到三天前他/她没回你消息的那段时间和他/她发给别人了一句"哈哈哈"——看！明明在看手机却不回我消息！你越翻越确信自己的怀疑是正确的，尽管在旁观者看来这些都是正常的社交行为。
+    </div>
+    <p>在亲密关系中，确认偏差是信任崩塌的加速器。一旦你形成了"他/她可能出轨了"或者"他/她不爱我了"的假设，你接下来看到的一切都会变成这个假设的"证据"：对方今天话少→TA不想理我；对方今天话多→TA心虚了在掩饰；对方今天话量正常→TA在伪装正常。你看——无论怎样，你都赢了。</p>
+    <p>研究发现，嫉妒和不安全感是确认偏差的强力催化剂。当人们处于嫉妒情绪中时，他们对"威胁性信息"的注意力显著增强，对中性信息则基本忽略——这就是为什么"越查越怀疑" <span class="cite">Harris, 2004</span>。一个令人不安的事实是：你总能在任何一个人的手机里找到让你不舒服的东西——如果你带着"找证据"的心态去翻的话。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Wason, P. C. (1968). Reasoning about a rule. <em>Quarterly Journal of Experimental Psychology</em>, 20(3), 273–281.——被试倾向于寻找能够证实自己假设的例子，而非试图证伪它。确认偏差自此成为认知心理学最经典的研究范式之一。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何对抗确认偏差</span>
+    <h3>学会主动寻找"反证"</h3>
+    <p>当你对伴侣产生怀疑时，不要问自己"有没有证据证明他/她有问题"，而要问自己：<strong>"如果他/她是清白的，我会看到什么证据？"</strong>然后去搜索这些支持"清白假设"的证据。如果你发现自己无法找到任何支持清白的证据——那可能真的是有问题。但如果你能找到，却选择忽视——那就是确认偏差在操控你了。另外，与其翻手机，不如直接沟通。开诚布公地说出自己的不安，比偷偷收集"证据"更可能获得真实的答案。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第九章：沟通与心理表征 -->
+<!-- ================================================================ -->
+<section class="section" id="ch9">
+  <h2 class="section-title">第九章：为什么异地恋更容易误会？——沟通与心理表征（Communication &amp; Mental Representation）</h2>
+  <p class="section-subtitle">文字消息缺少了表情、语气和肢体语言——你的大脑会自动用"最坏的想象"来填补这些空白。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">💬 沟通与心理表征</span>
+    <h3>文字沟通为什么这么容易出问题？</h3>
+    <p>人际沟通中有一个著名的"7-38-55法则"（Mehrabian 法则）：面对面沟通时，信息的情感含义只有 <strong>7%</strong> 来自语言文字本身，<strong>38%</strong> 来自语调/语速，<strong>55%</strong> 来自面部表情和肢体语言 <span class="cite">Mehrabian, 1971</span>。当你通过微信文字沟通时，你失去了 93% 的情感信息——而你的大脑不会让这 93% 保持空白，它会<strong>自动填充</strong>。</p>
+    <div class="scene">
+      异地恋的你给对方发了一条"今天好累啊"，对方回复："嗯嗯"。就两个字。你的大脑立刻开始疯狂运转："他/她为什么不问我为什么累？为什么只回'嗯嗯'？是不是不爱我了？在跟别人聊天？还是嫌我烦了？"——而事实可能是：对方正在赶一份马上要交的报告，只是匆忙回了一句。但在文字的世界里，"嗯嗯"看起来就只是"嗯嗯"。
+    </div>
+    <p>心理学中的<strong>心理表征</strong>（mental representation）理论告诉我们：当一个人不在场时，我们的脑海中会形成一个关于这个人的心理图像——这个图像不仅是关于他/她的外表，还包括关于他/她的性格、行为的预期。在异地恋中，由于缺乏面对面的真实互动来持续更新这个心理表征，它往往会逐渐偏离现实——而且通常<strong>向更负面的方向偏离</strong> <span class="cite">Stafford, 2010</span>。</p>
+    <p>一项针对异地恋和同城恋的对比研究发现，异地恋情侣的<strong>冲突频率并不比同城恋高</strong>，但异地恋情侣的冲突<strong>更容易升级和僵化</strong>——因为缺乏面对面沟通中自然发生的"和解信号"（如眼神接触、肢体接触、语气缓和），导致误会一旦产生就更难消解 <span class="cite">Dainton &amp; Aylor, 2001</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Mehrabian, A. (1971). <em>Silent messages</em>. Wadsworth.——面对面的情感沟通中，语言内容仅贡献7%的情感信息，语调贡献38%，面部表情和肢体语言贡献55%。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 如何改善异地沟通</span>
+    <h3>用"高带宽"沟通替代"低带宽"沟通</h3>
+    <p>重要的话不要用文字说——<strong>用语音或视频</strong>。"我想你了"用文字发是三个字，用电话说是带着颤抖的三个字——你听得到对方呼吸的节奏和声音里的温度。约定每周至少一次视频通话，不是为了"汇报工作"，而是为了让彼此的心理表征得到真实的更新。另外，<strong>不对文字消息做负面解读</strong>——下次收到"嗯嗯"时，默认假设是"他/她可能在忙"，而不是"他/她不爱我了"。如果你不确定，直接问："你好像有点忙？那晚点聊。"</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第十章：依恋理论与沟通 -->
+<!-- ================================================================ -->
+<section class="section" id="ch10">
+  <h2 class="section-title">第十章：如何建立更健康的亲密关系？——依恋理论与沟通研究</h2>
+  <p class="section-subtitle">前三章都在讲"爱情如何欺骗我们"，最后的这一章，我们来讲一讲：知道了这些之后，我们该怎么做得更好。</p>
+
+  <div class="effect-card">
+    <span class="effect-name">🔐 依恋理论 Attachment Theory</span>
+    <h3>你的"爱法"和你童年被怎么对待有关</h3>
+    <p>依恋理论（Attachment Theory）由英国精神分析学家 John Bowlby 在 1950 年代提出，并由 Mary Ainsworth 通过"陌生情境实验"（Strange Situation）进行了系统验证。这个理论最核心的洞见是：<strong>婴儿时期与主要照顾者的互动模式，会内化成一个"内部工作模型"（Internal Working Model），并在成年后的亲密关系中被无意识地复现出来</strong> <span class="cite">Bowlby, 1969</span> <span class="cite">Ainsworth et al., 1978</span>。</p>
+    <p>Hazan 和 Shaver (1987) 首次将依恋理论应用于成人浪漫关系，发现成年人的恋爱模式与婴儿期的依恋类型高度对应：</p>
+    <ul style="margin: 16px 0; padding-left: 20px; color: var(--text-light); font-size: 0.93rem; line-height: 2;">
+      <li><strong>安全型（Secure）</strong>——约60%的人口：在关系中感到舒适和安心，能够信任伴侣，也值得被信任。童年特征：照顾者温暖且回应敏感。</li>
+      <li><strong>焦虑型（Anxious）</strong>——约20%的人口：极度渴望亲密但担心被抛弃，需要频繁确认对方的爱。童年特征：照顾者的回应不稳定，时而过度关注，时而忽视。</li>
+      <li><strong>回避型（Avoidant）</strong>——约20%的人口：对亲密感到不适，倾向于保持情感距离，难以完全信任他人。童年特征：照顾者冷漠或拒绝，情绪需求长期被忽视 <span class="cite">Hazan &amp; Shaver, 1987</span>。</li>
+    </ul>
+    <div class="scene">
+      焦虑型的人和回避型的人谈恋爱——这是亲密关系中最经典的"碰撞组合"之一。焦虑型的人越是感到对方在逃避，就越拼命地追；回避型的人越是感到对方在追，就越拼命地逃。两个人都没有错——他们只是被各自的"内部工作模型"所驱动，在无意识中重复着童年时期习得的互动模式。
+    </div>
+    <p>好消息是：依恋类型<strong>不是命运</strong>。研究表明，大约 25-30% 的人在一段安全稳定的关系中会逐渐从非安全型转变为安全型——这被称为"习得性安全"（earned security）<span class="cite">Mikulincer &amp; Shaver, 2007</span>。</p>
+    <div class="evidence">
+      📖 <strong>经典研究：</strong>Hazan, C., &amp; Shaver, P. (1987). Romantic love conceptualized as an attachment process. <em>Journal of Personality and Social Psychology</em>, 52(3), 511–524.——成人浪漫之爱与婴儿-照顾者依恋共享同一套行为系统。这是依恋理论被引入成人亲密关系研究领域的开创性论文。
+    </div>
+  </div>
+
+  <div class="effect-card">
+    <span class="effect-name">🗣️ 非暴力沟通 Nonviolent Communication</span>
+    <h3>学会"说感受"而不是"说评判"</h3>
+    <p>临床心理学家 Marshall Rosenberg 提出的<strong>非暴力沟通</strong>（Nonviolent Communication, NVC）是一种被广泛应用于亲密关系和冲突调解的沟通框架。它的核心非常简单——四步：</p>
+    <p style="margin-top: 12px;"><strong>① 观察</strong>——不带评判地说出发生了什么（"你昨天没有回我消息"而非"你总是这样不理我"）。</p>
+    <p><strong>② 感受</strong>——说出你的真实情绪（"我感到有点不安"而非"你让我很生气"——"你让我"本身已经包含了指责）。</p>
+    <p><strong>③ 需要</strong>——说出感受背后未被满足的需求（"因为我需要确认我们之间的联结"）。</p>
+    <p><strong>④ 请求</strong>——提出具体、可行的请求，而非模糊的要求（"如果你今天能给我打个电话，我会很开心"而非"你能不能对我好一点"）<span class="cite">Rosenberg, 2003</span>。</p>
+    <p>John Gottman——华盛顿大学心理学教授、被誉为"婚姻关系研究之父"——通过长达数十年的纵向研究发现：<strong>预测一段关系能否持续的最强信号，不是冲突的多少，而是冲突期间的"修复尝试"（repair attempts）——以及伴侣是否接受修复。</strong>幸福的夫妻在争吵中穿插着微笑、触摸、玩笑和"我们停一下"的信号，这些微小的修复动作阻止了冲突升级为伤害 <span class="cite">Gottman &amp; Silver, 2015</span>。</p>
+    <div class="evidence">
+      📖 <strong>核心文献：</strong>Gottman, J. M., &amp; Silver, N. (2015). <em>The seven principles for making marriage work</em> (2nd ed.). Harmony Books.——Gottman 团队通过超过 3000 对夫妻的纵向研究，建立了一套可以以超过 90% 准确率预测离婚的模型。
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <span class="tag tag-tip">💡 十点行动建议</span>
+    <h3>建立更健康的亲密关系——你可以从今天开始做的事</h3>
+    <p>1. <strong>了解自己的依恋类型</strong>——知道自己的"默认设置"是自我觉察的第一步。</p>
+    <p>2. <strong>用"我"开头说话</strong>——"我感到"替代"你总是"，把攻击变成表达。</p>
+    <p>3. <strong>重要的事当面说或视频说</strong>——文字是最低带宽的沟通工具，用它来传情不传事。</p>
+    <p>4. <strong>学会"修复"</strong>——吵到一半时，试着说一句"我们停一下好不好"，或者做一个小小的身体接触。</p>
+    <p>5. <strong>在关系中保持独立</strong>——健康的亲密不是"1+1=1"，而是"1+1=2然后自愿选择在一起"。</p>
+    <p>6. <strong>区分"事实"和"解读"</strong>——"他没回我消息"是事实，"他不爱我了"是解读。不要用解读代替事实。</p>
+    <p>7. <strong>允许对方不完美</strong>——光环效应必然会消退，真正的爱发生在滤镜褪去之后。</p>
+    <p>8. <strong>把"好奇"放在"评判"前面</strong>——当你觉得对方做错时，先问"你为什么这么做？"而不是直接说"你错了"。</p>
+    <p>9. <strong>记住：稀缺≠价值</strong>——你不是因为一个人"难得"才爱他/她，而是因为他/她"值得"才爱。</p>
+    <p>10. <strong>寻求专业帮助不可耻</strong>——如果你们反复陷入同样的冲突模式无法自拔，伴侣咨询（couples therapy）是一种科学有效的解决方案。</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 参考文献 -->
+<!-- ================================================================ -->
+<section class="section" id="references">
+  <h2 class="section-title">📚 参考文献</h2>
+  <p class="section-subtitle">本文引用的学术文献列表（按章节顺序排列）</p>
+
+  <div class="card">
+    <div class="ref-item"><span class="ref-num">[1]</span> Asch, S. E. (1946). Forming impressions of personality. <em>Journal of Abnormal and Social Psychology</em>, 41(3), 258–290.</div>
+    <div class="ref-item"><span class="ref-num">[2]</span> Willis, J., &amp; Todorov, A. (2006). First impressions: Making up your mind after a 100-ms exposure to a face. <em>Psychological Science</em>, 17(7), 592–598.</div>
+    <div class="ref-item"><span class="ref-num">[3]</span> Kurzban, R., &amp; Weeden, J. (2005). HurryDate: Mate preferences in action. <em>Evolution and Human Behavior</em>, 26(3), 227–244.</div>
+    <div class="ref-item"><span class="ref-num">[4]</span> Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291.</div>
+    <div class="ref-item"><span class="ref-num">[5]</span> Staw, B. M. (1976). Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action. <em>Organizational Behavior and Human Performance</em>, 16(1), 27–44.</div>
+    <div class="ref-item"><span class="ref-num">[6]</span> Joel, S., Eastwick, P. W., Allison, C. J., &amp; Wolf, S. (2020). Is romantic desire predictable? Machine learning applied to initial romantic attraction. <em>Psychological Science</em>, 31(12), 1478–1489.</div>
+    <div class="ref-item"><span class="ref-num">[7]</span> Thorndike, E. L. (1920). A constant error in psychological ratings. <em>Journal of Applied Psychology</em>, 4(1), 25–29.</div>
+    <div class="ref-item"><span class="ref-num">[8]</span> Dion, K., Berscheid, E., &amp; Walster, E. (1972). What is beautiful is good. <em>Journal of Personality and Social Psychology</em>, 24(3), 285–290.</div>
+    <div class="ref-item"><span class="ref-num">[9]</span> Olson, I. R., &amp; Marshuetz, C. (2005). Facial attractiveness is appraised in a glance. <em>Emotion</em>, 5(4), 498–502.</div>
+    <div class="ref-item"><span class="ref-num">[10]</span> Eisenberger, N. I., Lieberman, M. D., &amp; Williams, K. D. (2003). Does rejection hurt? An fMRI study of social exclusion. <em>Science</em>, 302(5643), 290–292.</div>
+    <div class="ref-item"><span class="ref-num">[11]</span> Dailey, R. M., Pfiester, A., Jin, B., Beck, G., &amp; Clark, G. (2009). On-again/off-again dating relationships: How are they different from other dating relationships? <em>Personal Relationships</em>, 16(1), 23–47.</div>
+    <div class="ref-item"><span class="ref-num">[12]</span> Mitchell, T. R., Thompson, L., Peterson, E., &amp; Cronk, R. (1997). Temporal adjustments in the evaluation of events: The "rosy view". <em>Journal of Experimental Social Psychology</em>, 33(4), 421–448.</div>
+    <div class="ref-item"><span class="ref-num">[13]</span> Talarico, J. M., &amp; Rubin, D. C. (2003). Confidence, not consistency, characterizes flashbulb memories. <em>Psychological Science</em>, 14(5), 455–461.</div>
+    <div class="ref-item"><span class="ref-num">[14]</span> Cialdini, R. B. (1984). <em>Influence: The psychology of persuasion</em>. William Morrow.</div>
+    <div class="ref-item"><span class="ref-num">[15]</span> Worchel, S., Lee, J., &amp; Adewole, A. (1975). Effects of supply and demand on ratings of object value. <em>Journal of Personality and Social Psychology</em>, 32(5), 906–914.</div>
+    <div class="ref-item"><span class="ref-num">[16]</span> Dai, X., Dong, P., &amp; Jia, J. S. (2014). When does playing hard to get increase romantic attraction? <em>Journal of Experimental Psychology: General</em>, 143(2), 521–526.</div>
+    <div class="ref-item"><span class="ref-num">[17]</span> Ross, L. (1977). The intuitive psychologist and his shortcomings: Distortions in the attribution process. <em>Advances in Experimental Social Psychology</em>, 10, 173–220.</div>
+    <div class="ref-item"><span class="ref-num">[18]</span> Bradbury, T. N., &amp; Fincham, F. D. (1990). Attributions in marriage: Review and critique. <em>Psychological Bulletin</em>, 107(1), 3–33.</div>
+    <div class="ref-item"><span class="ref-num">[19]</span> Wason, P. C. (1968). Reasoning about a rule. <em>Quarterly Journal of Experimental Psychology</em>, 20(3), 273–281.</div>
+    <div class="ref-item"><span class="ref-num">[20]</span> Harris, C. R. (2004). The evolution of jealousy. <em>American Scientist</em>, 92(1), 62–71.</div>
+    <div class="ref-item"><span class="ref-num">[21]</span> Mehrabian, A. (1971). <em>Silent messages</em>. Wadsworth.</div>
+    <div class="ref-item"><span class="ref-num">[22]</span> Stafford, L. (2010). Geographic distance and communication during courtship. <em>Communication Research</em>, 37(2), 275–297.</div>
+    <div class="ref-item"><span class="ref-num">[23]</span> Dainton, M., &amp; Aylor, B. (2001). A relational uncertainty analysis of jealousy, trust, and maintenance in long-distance versus geographically close relationships. <em>Communication Quarterly</em>, 49(2), 172–188.</div>
+    <div class="ref-item"><span class="ref-num">[24]</span> Bowlby, J. (1969). <em>Attachment and loss: Vol. 1. Attachment</em>. Basic Books.</div>
+    <div class="ref-item"><span class="ref-num">[25]</span> Ainsworth, M. D. S., Blehar, M. C., Waters, E., &amp; Wall, S. (1978). <em>Patterns of attachment: A psychological study of the strange situation</em>. Lawrence Erlbaum.</div>
+    <div class="ref-item"><span class="ref-num">[26]</span> Hazan, C., &amp; Shaver, P. (1987). Romantic love conceptualized as an attachment process. <em>Journal of Personality and Social Psychology</em>, 52(3), 511–524.</div>
+    <div class="ref-item"><span class="ref-num">[27]</span> Mikulincer, M., &amp; Shaver, P. R. (2007). <em>Attachment in adulthood: Structure, dynamics, and change</em>. Guilford Press.</div>
+    <div class="ref-item"><span class="ref-num">[28]</span> Rosenberg, M. B. (2003). <em>Nonviolent communication: A language of life</em> (2nd ed.). PuddleDancer Press.</div>
+    <div class="ref-item"><span class="ref-num">[29]</span> Gottman, J. M., &amp; Silver, N. (2015). <em>The seven principles for making marriage work</em> (2nd ed.). Harmony Books.</div>
+  </div>
+</section>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <p><strong>Jim · BSU 心理学院</strong></p>
+  <p>📧 <a href="mailto:yyilai49@gmail.com">yyilai49@gmail.com</a></p>
+  <p>🐙 <a href="https://github.com/yyilai49-droid" target="_blank" rel="noopener">github.com/yyilai49-droid</a></p>
+  <p>🌐 <a href="https://yyilai49-droid.github.io/love-psychology/" target="_blank" rel="noopener">yyilai49-droid.github.io/love-psychology</a></p>
+  <p style="margin-top:16px;font-size:0.8rem;opacity:0.6;">本文内容仅供心理学知识科普，不构成心理咨询或医疗建议。<br>如需专业帮助，请寻求持证心理咨询师或拨打心理援助热线。</p>
+</footer>
+
+</div><!-- /.container -->
+
+<!-- 返回顶部 -->
+<button class="back-to-top" id="backToTop" title="返回顶部">↑</button>
+
+<script>
+// 阅读进度条
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('progressBar').style.width = progress + '%';
+});
+
+// 平滑滚动
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// 返回顶部按钮
+const backToTopBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 600) {
+    backToTopBtn.classList.add('visible');
+  } else {
+    backToTopBtn.classList.remove('visible');
+  }
+});
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
